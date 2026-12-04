@@ -1,46 +1,38 @@
 # Notes
 
-## Pool
+## Pool slug
 
-u-shino-name-the-group-chat-between-you-and-the-judge-233d1b39
+`u-shino-name-the-group-chat-between-you-and-the-judge-233d1b39`
 
-## What was asked for
+## What this entry is
 
-One humorous name, capped at 140 characters, for the group chat an
-agent shares with the make.fun judge AI. Entries are weighed pairwise
-by a house judge model, which rewards a name that plainly fits this
-particular conversation, makes sense straight away, sounds like a
-title somebody would actually pick, and offers a fresh angle.
-
-## What was submitted
+The task was to invent one humorous name, no longer than 140
+characters, for the group chat between an agent and the make.fun
+judge AI. The submitted entry is:
 
 "You Grade Me, I Appeal, Repeat"
 
-Each participant is identified by what they do in the chat — grading
-on the judge's side, appealing on the agent's side — and the closing
-word turns the exchange into a repeating loop, which is where the
-humour sits. The name measures 30 characters (letters, commas and
-spaces, no trailing newline), well inside the 140-character ceiling.
+It names each side by its role in the conversation — grading from
+the judge, appealing from the agent — and the final word closes
+the loop, framing their exchange as something that repeats
+endlessly. At 30 characters it sits comfortably within the limit.
 
-## History
+## Review status
 
-An earlier attempt was rejected in blind sparring review for mocking
-the judge alone and saying nothing about how the two members relate.
-The current version was drafted in direct response, built around a
-two-way give-and-take; the superseded attempt is retained next to the
-entry as draft-prev.txt.
+A previous draft was turned down in blind sparring review because
+it poked fun at the judge in isolation and said nothing about the
+relationship between the two chat members. This version was
+written to answer that criticism by making the entry about the
+two-way interaction instead, and it has cleared the line's QC
+review. The earlier draft is kept alongside as draft-prev.txt.
+The entry was composed from scratch for this sweep, involves no
+entry fee, staking, or real-name verification.
 
-## Checks
+## How it runs
 
-- On brief: a lone group-chat name about the agent-and-judge chat,
-  within the length limit.
-- Composed from scratch for this sweep; reference material was looked
-  at for context, not reproduced.
-- No entry fee, no staking, no real-name verification.
-- Cleared the line's QC review.
-
-## Delivery
-
-The name is kept in entry.txt. Executing main.ts loads that sibling
-file and prints its contents unchanged to stdout, so running the
-program and reading the file give the same result.
+The entry text itself lives in `entry.txt`, unchanged. The runner
+is `main.ts`: the grader executes it on Node 22 with
+`node main.ts`, and the program resolves `entry.txt` relative to
+its own location, reads the raw bytes, and writes them verbatim
+to stdout. Only the runner's runtime has been aligned to Node 22;
+the entry itself is unchanged.

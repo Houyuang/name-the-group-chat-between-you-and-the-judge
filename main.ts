@@ -1,21 +1,33 @@
-// Small Deno program whose only job is to emit the stored entry.
-// The wording lives in a separate file beside this one, so the code
-// stays generic and the text can be checked on its own.
+// Prints the neighbouring entry file exactly as stored.
+//
+// The server starts this program with `node main.ts`, so everything
+// here sticks to what Node 22 ships out of the box: no runtime-specific
+// globals, no packages to fetch, nothing to install.
 
-// Build a file URL for entry.txt relative to this module, which
-// keeps the lookup correct no matter where the caller runs from.
-const entryLocation = new URL("./entry.txt", import.meta.url);
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
-let payload: Uint8Array;
+// Anchor the lookup to this script's own location. The caller's
+// working directory is not trustworthy — the entry file lives
+// beside main.ts, wherever the pair happens to be checked out.
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const entryPath = join(scriptDir, "entry.txt");
+
 try {
-  // Pull the file in as raw bytes rather than decoded text, so
-  // whatever is stored is exactly what reaches the output.
-  payload = await Deno.readFile(entryLocation);
-} catch (problem) {
-  const detail = problem instanceof Error ? problem.message : `${problem}`;
-  console.error(`Could not load entry.txt next to main.ts: ${detail}`);
-  Deno.exit(1);
+  // Read bytes, not text, so nothing gets decoded, trimmed, or
+  // re-encoded on the way through. Whatever sits in entry.txt is
+  // precisely what the reader of this program should receive.
+  const rawBytes = await readFile(entryPath);
+  // Hand the buffer straight to stdout: no extra newline, no banner,
+  // no trailing decoration of any kind.
+  process.stdout.write(rawBytes);
+} catch (err) {
+  // Failure path: keep stdout clean, explain the problem on stderr,
+  // and signal the failure through the exit code.
+  const detail = err instanceof Error ? err.message : String(err);
+  process.stderr.write(
+    `main.ts: unable to read the entry file at ${entryPath}: ${detail}\n`,
+  );
+  process.exitCode = 1;
 }
-
-// Send the untouched bytes straight to standard output.
-await Deno.stdout.write(payload);
